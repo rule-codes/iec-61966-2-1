@@ -15,10 +15,10 @@
   },
   {
     "place": "Sources/IEC 61966-2-1/SRGB.Level.swift nearest conversion",
-    "digest": "16dab9b24d042766-f590f52694b4c876",
+    "digest": "16dab9b24d042766-a5d153cab94c58ca",
     "claim": "safe",
     "reason": "SRGB.normalized(_:) gives 0 for NaN and else min(max(component, 0), 1). So the product is between 0 and 255, and so is the whole number next to it.",
-    "writer": 10033
+    "writer": 9959
   },
   {
     "place": "Sources/IEC 61966-2-1/SRGB.Level.swift encoded index",

@@ -8,6 +8,7 @@ extension IEC.`61966`.`2`.`1`.SRGB {
 
 extension IEC.`61966`.`2`.`1`.SRGB.Level {
 
+    @inlinable
     static func nearest(_ component: Double) -> UInt8 {
         UInt8((IEC.`61966`.`2`.`1`.SRGB.normalized(component) * 255).rounded())
     }

@@ -26,6 +26,7 @@ extension IEC.`61966`.`2`.`1` {
 }
 
 extension IEC.`61966`.`2`.`1`.SRGB {
+    @inlinable
     static func normalized(_ component: Double) -> Double {
         component.isNaN ? 0 : min(max(component, 0), 1)
     }
@@ -63,14 +64,17 @@ extension IEC.`61966`.`2`.`1`.SRGB {
         self.init(r: Double(r) / 255.0, g: Double(g) / 255.0, b: Double(b) / 255.0)
     }
 
+    @inlinable
     public var r255: Int {
         Int(Level.nearest(r))
     }
 
+    @inlinable
     public var g255: Int {
         Int(Level.nearest(g))
     }
 
+    @inlinable
     public var b255: Int {
         Int(Level.nearest(b))
     }
