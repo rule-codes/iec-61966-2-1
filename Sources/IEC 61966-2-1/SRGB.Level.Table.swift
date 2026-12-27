@@ -10,10 +10,16 @@ extension IEC.`61966`.`2`.`1`.SRGB.Level {
 extension IEC.`61966`.`2`.`1`.SRGB.Level.Table {
 
     @usableFromInline
-    static let double = IEC.`61966`.`2`.`1`.SRGB.Level.Bucket<Double>.all { plain($0) }
+    static let double = IEC.`61966`.`2`.`1`.SRGB.Level.Bucket<Double>.all(
+        from: { Double(bitPattern: (258_560 + UInt64($0)) << 44) },
+        level: { plain($0) }
+    )
 
     @usableFromInline
-    static let float = IEC.`61966`.`2`.`1`.SRGB.Level.Bucket<Float>.all { plain(Double($0)) }
+    static let float = IEC.`61966`.`2`.`1`.SRGB.Level.Bucket<Float>.all(
+        from: { Float(bitPattern: (29_184 + UInt32($0)) << 15) },
+        level: { plain(Double($0)) }
+    )
 
     @usableFromInline
     static let linear: [Double] = (0...255).map { level in
@@ -24,9 +30,6 @@ extension IEC.`61966`.`2`.`1`.SRGB.Level.Table {
     static let single: [Float] = linear.map { Float($0) }
 
     static func plain(_ linear: Double) -> UInt8 {
-        let scaled = (IEC.`61966`.`2`.`1`.SRGB.TransferFunction.encoded(linear) * 255).rounded()
-        guard scaled >= 0 else { return 0 }
-        guard scaled < 255 else { return 255 }
-        return UInt8(scaled)
+        IEC.`61966`.`2`.`1`.SRGB.Level.nearest(IEC.`61966`.`2`.`1`.SRGB.TransferFunction.encoded(linear))
     }
 }

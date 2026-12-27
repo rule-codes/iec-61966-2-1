@@ -93,6 +93,23 @@ extension `sRGB Mutation Follow-up Tests` {
             #expect(sRGB(hex: hex) == nil)
         }
 
+        @Test(arguments: ["", "#", " ", "F", "FF", "FFFF", "FFFFF", "FFFFFFF", "##FFF"])
+        func `a hex text has three or six digits`(_ hex: String) {
+            #expect(sRGB(hex: hex) == nil)
+        }
+
+        @Test(arguments: [("#0A0B0C", 10, 11, 12), ("#000001", 0, 0, 1), ("#FF0000", 255, 0, 0)])
+        func `a level below 16 is written with its zero, and read back`(_ hex: String, _ red: Int, _ green: Int, _ blue: Int) {
+            let color = sRGB(r255: red, g255: green, b255: blue)
+            #expect(color.hex == hex)
+            #expect(sRGB(hex: "\t\(hex.lowercased())\n ") == color)
+        }
+
+        @Test
+        func `three digits stand for doubled ones`() {
+            #expect(sRGB(hex: "#1A9") == sRGB(hex: "#11AA99"))
+        }
+
         @Test
         func `valid hex still parses`() {
             #expect(sRGB(hex: "#FFF") == sRGB(r: 1, g: 1, b: 1))

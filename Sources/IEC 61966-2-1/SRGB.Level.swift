@@ -8,6 +8,10 @@ extension IEC.`61966`.`2`.`1`.SRGB {
 
 extension IEC.`61966`.`2`.`1`.SRGB.Level {
 
+    static func nearest(_ component: Double) -> UInt8 {
+        UInt8((IEC.`61966`.`2`.`1`.SRGB.normalized(component) * 255).rounded())
+    }
+
     @inlinable
     public static func encoded(_ linear: Double) -> UInt8 {
         guard linear >= Self.Bucket<Double>.lowest else { return 0 }

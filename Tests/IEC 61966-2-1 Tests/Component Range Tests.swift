@@ -24,12 +24,22 @@ extension `Component Range Tests` {
             #expect(try Space.Lightness(0).value == 0)
             #expect(try Space.Whiteness(1).value == 1)
             #expect(try Space.Blackness(0).value == 0)
+            #expect(try Space.Lightness(1).value == 1)
+            #expect(try Space.Blackness(1).value == 1)
             for value in [-0.001, 1.001, Double.nan] {
                 #expect(throws: Space.Saturation.Error.self) { try Space.Saturation(value) }
                 #expect(throws: Space.Lightness.Error.self) { try Space.Lightness(value) }
                 #expect(throws: Space.Whiteness.Error.self) { try Space.Whiteness(value) }
                 #expect(throws: Space.Blackness.Error.self) { try Space.Blackness(value) }
             }
+        }
+
+        @Test(arguments: [(-1, 0), (0.25, 0.25), (2, 1), (.nan, 0)] as [(Double, Double)])
+        func `a clamped fraction is the nearest one, and 0 for what is no number`(value: Double, expected: Double) {
+            #expect(Space.Saturation(clamping: value).value == expected)
+            #expect(Space.Lightness(clamping: value).value == expected)
+            #expect(Space.Whiteness(clamping: value).value == expected)
+            #expect(Space.Blackness(clamping: value).value == expected)
         }
     }
 }

@@ -91,7 +91,7 @@ extension IEC.`61966`.`2`.`1`.SRGB {
         var h: Double
         switch maxC {
         case r:
-            h = ((g - b) / delta).truncatingRemainder(dividingBy: 6)
+            h = (g - b) / delta
 
         case g:
             h = (b - r) / delta + 2

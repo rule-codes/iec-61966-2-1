@@ -1,0 +1,65 @@
+[
+  {
+    "place": "Sources/IEC 61966-2-1 Pixel/Pixel.BGRA.swift level conversion",
+    "digest": "cbdee65c2f79a396-8b3a205b80f6028f",
+    "claim": "safe",
+    "reason": "unit(_:) gives at least 0 and at most 1, and 0 for what is no number: its comparison value > 0 is false for NaN. So the value is between 0.5 and 255.5, and rounded down it is a whole number from 0 to 255.",
+    "writer": 10033
+  },
+  {
+    "place": "Sources/IEC 61966-2-1/Hue.swift remainder unseen",
+    "digest": "b6b73995e1012fe9-6e51c1f93fc1d664",
+    "claim": "safe",
+    "reason": "truncatingRemainder(dividingBy:) of Double takes every pair of values and gives NaN where there is no remainder. The divisor is the literal 360, and init(normalizing:) hands over finite numbers only.",
+    "writer": 10033
+  },
+  {
+    "place": "Sources/IEC 61966-2-1/SRGB.Level.swift nearest conversion",
+    "digest": "16dab9b24d042766-f590f52694b4c876",
+    "claim": "safe",
+    "reason": "SRGB.normalized(_:) gives 0 for NaN and else min(max(component, 0), 1). So the product is between 0 and 255, and so is the whole number next to it.",
+    "writer": 10033
+  },
+  {
+    "place": "Sources/IEC 61966-2-1/SRGB.Level.swift encoded index",
+    "digest": "092b7c9df8d8e8ea-a5fffcd43ef32063",
+    "claim": "safe",
+    "reason": "The two guards leave 0x1p-13 <= linear < 1, whose bit patterns shifted right by 44 run from 258,560 to 261,887. So the index runs from 0 to 3,327, and Bucket.all makes one bucket for each of 0..<(13 * 256), 3,328 in all.",
+    "writer": 10033
+  },
+  {
+    "place": "Sources/IEC 61966-2-1/SRGB.Level.swift encoded index",
+    "digest": "48d0798b731fb571-d6b2ff5c4b4b4c6c",
+    "claim": "safe",
+    "reason": "The two guards leave 0x1p-13 <= linear < 1, whose bit patterns shifted right by 15 run from 29,184 to 32,511. So the index runs from 0 to 3,327, and Bucket.all makes one bucket for each of 0..<(13 * 256), 3,328 in all.",
+    "writer": 10033
+  },
+  {
+    "place": "Sources/IEC 61966-2-1/SRGB.Level.swift linear index",
+    "digest": "f2bce9a40772b818",
+    "claim": "safe",
+    "reason": "Table.linear is made once, by mapping 0...255, so it has 256 elements. A UInt8 is at most 255.",
+    "writer": 10033
+  },
+  {
+    "place": "Sources/IEC 61966-2-1/SRGB.Level.swift linear index",
+    "digest": "3a37eea69a34c37a",
+    "claim": "safe",
+    "reason": "Table.single is made once, by mapping Table.linear, which maps 0...255, so it has 256 elements. A UInt8 is at most 255.",
+    "writer": 10033
+  },
+  {
+    "place": "Sources/IEC 61966-2-1/SRGB.Level.swift IEC.`61966`.`2`.`1`.SRGB.Level.encoded comparison",
+    "digest": "171bf72df92d55de",
+    "claim": "unnoticeable",
+    "reason": "The value at the bound, 0x1p-13, encodes to 12.92 * 0x1p-13 * 255 = 0.4, which rounds to level 0. The guard returns 0 there, and the first bucket has the level 0 as well.",
+    "writer": 10033
+  },
+  {
+    "place": "Sources/IEC 61966-2-1/SRGB.Level.swift IEC.`61966`.`2`.`1`.SRGB.Level.encoded comparison",
+    "digest": "6c93c443b939e688",
+    "claim": "unnoticeable",
+    "reason": "The value at the bound, 0x1p-13, encodes to 12.92 * 0x1p-13 * 255 = 0.4, which rounds to level 0. The guard returns 0 there, and the first bucket has the level 0 as well.",
+    "writer": 10033
+  }
+]

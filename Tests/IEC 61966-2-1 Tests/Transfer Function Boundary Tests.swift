@@ -97,6 +97,12 @@ extension `Transfer Function Boundary Tests` {
         }
 
         @Test
+        func `the linear piece holds up to its threshold, that value included`() {
+            #expect(TF.linear(TF.threshold) == TF.threshold / TF.linearSlope)
+            #expect(TF.encoded(TF.linearThreshold) == TF.linearSlope * TF.linearThreshold)
+        }
+
+        @Test
         func `nothing is clamped: a component outside 0…1 follows the same two pieces`() {
             #expect(TF.linear(-0.5) == -0.5 / TF.linearSlope)
             #expect(TF.encoded(-0.5) == -0.5 * TF.linearSlope)

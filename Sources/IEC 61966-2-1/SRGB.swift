@@ -1,4 +1,3 @@
-internal import ASCII
 public import IEC
 public import IEC_61966_2
 
@@ -65,38 +64,34 @@ extension IEC.`61966`.`2`.`1`.SRGB {
     }
 
     public var r255: Int {
-        Int((r * 255).rounded().clamped(to: 0...255))
+        Int(Level.nearest(r))
     }
 
     public var g255: Int {
-        Int((g * 255).rounded().clamped(to: 0...255))
+        Int(Level.nearest(g))
     }
 
     public var b255: Int {
-        Int((b * 255).rounded().clamped(to: 0...255))
+        Int(Level.nearest(b))
     }
 }
 
 extension IEC.`61966`.`2`.`1`.SRGB {
 
     public init?(hex: String) {
-        var hexString = hex
-
-        while hexString.first?.isWhitespace == true {
-            hexString.removeFirst()
+        var digits = hex.drop(while: \.isWhitespace)
+        while digits.last?.isWhitespace == true {
+            _ = digits.popLast()
         }
-        while hexString.last?.isWhitespace == true {
-            hexString.removeLast()
-        }
-        if hexString.hasPrefix("#") {
-            hexString.removeFirst()
+        if digits.first == "#" {
+            digits = digits.dropFirst()
         }
 
-        guard hexString.allSatisfy({ $0.isHexDigit }), let value = UInt64(hexString, radix: 16) else {
+        guard digits.allSatisfy({ $0.isHexDigit }), let value = UInt64(digits, radix: 16) else {
             return nil
         }
 
-        switch hexString.count {
+        switch digits.count {
         case 3:
             let r = Double((value >> 8) & 0xF) / 15.0
             let g = Double((value >> 4) & 0xF) / 15.0
@@ -115,25 +110,7 @@ extension IEC.`61966`.`2`.`1`.SRGB {
     }
 
     public var hex: String {
-
-        func digit(_ nibble: Int) -> Character {
-
-            guard let code = ASCII.Hexadecimal.code(UInt8(nibble & 0xF), case: .upper) else {
-                preconditionFailure()
-            }
-            return Character(UnicodeScalar(code.underlying))
-        }
-        let r = r255
-        let g = g255
-        let b = b255
-        return "#" + String(digit((r >> 4) & 0xF)) + String(digit(r & 0xF))
-            + String(digit((g >> 4) & 0xF)) + String(digit(g & 0xF))
-            + String(digit((b >> 4) & 0xF)) + String(digit(b & 0xF))
-    }
-}
-
-extension Double {
-    func clamped(to range: ClosedRange<Double>) -> Double {
-        isNaN ? range.lowerBound : min(max(self, range.lowerBound), range.upperBound)
+        let levels = [r, g, b].reduce(1) { $0 << 8 | UInt32(Level.nearest($1)) }
+        return "#" + String(levels, radix: 16, uppercase: true).dropFirst()
     }
 }

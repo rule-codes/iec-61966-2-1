@@ -22,7 +22,6 @@ let package = Package(
         .package(url: "https://github.com/rule-codes/iec", branch: "main"),
         .package(url: "https://github.com/rule-codes/iec-61966-2", branch: "main"),
         .package(url: "https://github.com/rule-codes/iso-9899", branch: "main"),
-        .package(url: "https://github.com/rule-codes/ascii", branch: "main"),
         .package(url: "https://github.com/rule-codes/pixel", branch: "main"),
     ],
     targets: [
@@ -32,7 +31,6 @@ let package = Package(
                 .product(name: "IEC", package: "iec"),
                 .product(name: "IEC 61966-2", package: "iec-61966-2"),
                 .product(name: "ISO 9899", package: "iso-9899"),
-                .product(name: "ASCII", package: "ascii"),
             ]
         ),
 
@@ -40,6 +38,7 @@ let package = Package(
             name: "IEC 61966-2-1 Pixel",
             dependencies: [
                 .product(name: "IEC", package: "iec", condition: .when(traits: ["Pixel"])),
+                .product(name: "IEC 61966-2", package: "iec-61966-2", condition: .when(traits: ["Pixel"])),
                 .target(name: "IEC 61966-2-1"),
                 .product(name: "Pixel", package: "pixel", condition: .when(traits: ["Pixel"])),
             ]

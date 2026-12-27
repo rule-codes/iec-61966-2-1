@@ -23,7 +23,10 @@ extension IEC.`61966`.`2`.`1`.Hue {
             self.degrees = 0
             return
         }
-        self.degrees = ((degrees.truncatingRemainder(dividingBy: 360.0)) + 360.0)
-            .truncatingRemainder(dividingBy: 360.0)
+        self.degrees = Self.remainder(Self.remainder(degrees) + 360)
+    }
+
+    private static func remainder(_ degrees: Double) -> Double {
+        degrees.truncatingRemainder(dividingBy: 360)
     }
 }
