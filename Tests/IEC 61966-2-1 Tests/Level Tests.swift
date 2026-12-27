@@ -140,7 +140,7 @@ extension `Level Tests` {
 
         @Test
         func `the reverse matrix takes white to D65 with Y at 1`() {
-            let white = Matrix.reverse.map { $0.reduce(0, +) }
+            let white = (0..<3).map { row in (0..<3).reduce(0.0) { $0 + Matrix.reverse[row][$1] } }
             #expect(abs(white[0] - 0.9505) < 1e-4)
             #expect(abs(white[1] - 1) < 1e-4)
             #expect(abs(white[2] - 1.0890) < 1e-4)
