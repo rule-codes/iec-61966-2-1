@@ -83,7 +83,7 @@ extension IEC.`61966`.`2`.`1`.SRGB {
 extension IEC.`61966`.`2`.`1`.SRGB {
 
     public init?(hex: String) {
-        var digits = hex.drop(while: \.isWhitespace)
+        var digits = hex.drop(while: { $0.isWhitespace })
         while digits.last?.isWhitespace == true {
             _ = digits.popLast()
         }
