@@ -8,14 +8,14 @@
   },
   {
     "place": "Sources/IEC 61966-2-1/Hue.swift remainder unseen",
-    "digest": "b6b73995e1012fe9-6e51c1f93fc1d664",
+    "digest": "b6b73995e1012fe9-ac56a963bc595704",
     "claim": "safe",
     "reason": "truncatingRemainder(dividingBy:) of Double takes every pair of values and gives NaN where there is no remainder. The divisor is the literal 360, and init(normalizing:) hands over finite numbers only.",
     "writer": 10033
   },
   {
     "place": "Sources/IEC 61966-2-1/SRGB.Level.swift nearest conversion",
-    "digest": "16dab9b24d042766-a5d153cab94c58ca",
+    "digest": "16dab9b24d042766-ac33fc8b69476d68",
     "claim": "safe",
     "reason": "SRGB.normalized(_:) gives 0 for NaN and else min(max(component, 0), 1). So the product is between 0 and 255, and so is the whole number next to it.",
     "writer": 9959
