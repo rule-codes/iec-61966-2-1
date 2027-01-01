@@ -22,12 +22,12 @@ extension IEC.`61966`.`2`.`1`.SRGB.Level.Table {
     )
 
     @usableFromInline
-    static let linear: [Double] = (0...255).map { level in
+    static let linear = InlineArray<256, Double> { level in
         IEC.`61966`.`2`.`1`.SRGB.TransferFunction.linear(Double(level) / 255)
     }
 
     @usableFromInline
-    static let single: [Float] = linear.map { Float($0) }
+    static let single = InlineArray<256, Float> { Float(linear[$0]) }
 
     static func plain(_ linear: Double) -> UInt8 {
         IEC.`61966`.`2`.`1`.SRGB.Level.nearest(IEC.`61966`.`2`.`1`.SRGB.TransferFunction.encoded(linear))
