@@ -9,24 +9,14 @@ extension IEC.`61966`.`2`.`1`.SRGB {
         lightness: IEC.`61966`.`2`.`1`.Lightness
     ) {
         let h = hue.degrees
-        let s = saturation.value
         let l = lightness.value
+        let amplitude = saturation.value * min(l, 1 - l)
 
-        if s == 0 {
-
-            self.init(gray: l)
-            return
-        }
-
-        let q = l < 0.5 ? l * (1 + s) : l + s - l * s
-        let p = 2 * l - q
-
-        let hNormalized = h / 360.0
-
-        let r = Self.hueToRgb(p: p, q: q, t: hNormalized + 1.0 / 3.0)
-        let g = Self.hueToRgb(p: p, q: q, t: hNormalized)
-        let b = Self.hueToRgb(p: p, q: q, t: hNormalized - 1.0 / 3.0)
-        self.init(r: r, g: g, b: b)
+        self.init(
+            r: Self.channel(offset: 0, hue: h, lightness: l, amplitude: amplitude),
+            g: Self.channel(offset: 8, hue: h, lightness: l, amplitude: amplitude),
+            b: Self.channel(offset: 4, hue: h, lightness: l, amplitude: amplitude)
+        )
     }
 
     public init(h: Double, s: Double, l: Double) {
@@ -37,21 +27,9 @@ extension IEC.`61966`.`2`.`1`.SRGB {
         )
     }
 
-    private static func hueToRgb(p: Double, q: Double, t: Double) -> Double {
-        var t = t
-        if t < 0 { t += 1 }
-        if t > 1 { t -= 1 }
-
-        if t < 1.0 / 6.0 {
-            return p + (q - p) * 6.0 * t
-        }
-        if t < 1.0 / 2.0 {
-            return q
-        }
-        if t < 2.0 / 3.0 {
-            return p + (q - p) * (2.0 / 3.0 - t) * 6.0
-        }
-        return p
+    private static func channel(offset: Double, hue: Double, lightness: Double, amplitude: Double) -> Double {
+        let sector = (offset + hue / 30).truncatingRemainder(dividingBy: 12)
+        return lightness - amplitude * max(-1, min(sector - 3, 9 - sector, 1))
     }
 }
 

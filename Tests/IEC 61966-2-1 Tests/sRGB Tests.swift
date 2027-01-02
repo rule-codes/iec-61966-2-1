@@ -72,6 +72,12 @@ extension `sRGB Tests` {
         }
 
         @Test
+        func `HSL to RGB - a level halfway between two rounds up at every hue`() {
+            let teal = IEC.`61966`.`2`.`1`.SRGB(h: 180, s: 1, l: 0.25)
+            #expect([teal.r255, teal.g255, teal.b255] == [0, 128, 128])
+        }
+
+        @Test
         func `HSL roundtrip`() {
             let original = IEC.`61966`.`2`.`1`.SRGB(r: 0.8, g: 0.4, b: 0.2)
             let hsl = original.hsl
